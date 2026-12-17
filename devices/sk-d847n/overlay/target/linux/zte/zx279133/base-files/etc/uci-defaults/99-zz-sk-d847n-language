@@ -1,0 +1,28 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# SK-D847N first-boot LuCI language default.
+# lean luci defaults to `option lang auto`, which follows the browser's
+# Accept-Language. On phones with an English locale the whole UI shows in
+# English even though the zh-cn translation is installed. Pin it to
+# Simplified Chinese on first boot. Guarded by board_name so other boards
+# are untouched; runs late (99-zz) after luci-i18n-base-zh-cn's own
+# uci-default that registers the language in luci.languages.
+
+. /lib/functions/system.sh
+
+case "$(board_name)" in
+skyworth,sk-d847n) ;;
+*) exit 0 ;;
+esac
+
+# Only force Chinese if the translation was actually compiled in.
+# lean luci installs the .lmo under one of these paths depending on version.
+if [ -f /usr/lib/lua/luci/i18n/base.zh-cn.lmo ] || \
+   [ -f /usr/share/ucode/luci/i18n/base.zh-cn.lmo ] || \
+   [ -n "$(uci -q get luci.languages.zh_cn)" ]; then
+    uci -q set luci.main.lang='zh-cn'
+    uci -q commit luci
+fi
+
+exit 0

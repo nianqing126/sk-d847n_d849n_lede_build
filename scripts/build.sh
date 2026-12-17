@@ -50,6 +50,7 @@ for f in \
     "$SMP_BASE/init.d/$DEVICE-smp" \
     "$SMP_BASE/uci-defaults/99-$DEVICE-smp" \
     "$SMP_BASE/uci-defaults/99-zz-$DEVICE-network" \
+    "$SMP_BASE/uci-defaults/99-zz-$DEVICE-language" \
     "$SMP_BASE/hotplug.d/firmware/11-mt7916-caldata"
 do
     if [ -f "$f" ]; then

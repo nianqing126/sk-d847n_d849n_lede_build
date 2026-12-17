@@ -8,6 +8,22 @@ CONFIG_TARGET_zte=y
 CONFIG_TARGET_zte_zx279133=y
 CONFIG_TARGET_zte_zx279133_DEVICE_skyworth_sk-d847n=y
 
+# --- Version string ---
+# lede master embeds 24.10.5 by default; override to 25.12.x so LuCI shows
+# the same series as the kernel/luci feeds. Requires VERSIONOPT=y.
+CONFIG_VERSIONOPT=y
+CONFIG_VERSION_NUMBER="25.12.6"
+# Keep the release dist as OpenWrt (default). Set to "LEDE" if preferred:
+# CONFIG_VERSION_DIST="OpenWrt"
+
+# --- Chinese language (Simplified) ---
+# lean luci ships each translation as a separate package and does NOT enable
+# them by default. Enable the global language switch AND the base translation;
+# a uci-default in overlay sets luci.main.lang=zh-cn on first boot so the UI
+# does not fall back to browser locale (English on most phones).
+CONFIG_LUCI_LANG_zh_Hans=y
+CONFIG_PACKAGE_luci-i18n-base-zh-cn=y
+
 # --- Wi-Fi 6 (MT7916AN) + WOE 0-CPU 硬件卸载 ---
 # 固件 mt7916_*.bin 由本仓库 overlay 的 base-files 提供，
 # 不要启用 kmod-mt7916-firmware（会与 base-files 文件冲突导致 apk 安装失败）。
