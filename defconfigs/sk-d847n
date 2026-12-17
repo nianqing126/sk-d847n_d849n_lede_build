@@ -1,0 +1,31 @@
+# Skyworth SK-D847N — based on coolsnowwolf/lede (ZX279133, Linux 7.3)
+# 说明：lede 官方 zx279133 target 已内置 PCIe/WOE/NPU/SQM/PON 全套
+#       （config-7.3 已 CONFIG_PCIE_ZX279133=y，dtsi 含 &pcie0/&msi0/&woe），
+#       因此不再需要原 ZWRT 仓库里的 0001-config/246/247 pcie patch 与
+#       mt7915e-intree 自定义包，直接用 lede 官方 kmod-mt7915e。
+
+CONFIG_TARGET_zte=y
+CONFIG_TARGET_zte_zx279133=y
+CONFIG_TARGET_zte_zx279133_DEVICE_skyworth_sk-d847n=y
+
+# --- Wi-Fi 6 (MT7916AN) + WOE 0-CPU 硬件卸载 ---
+# 固件 mt7916_*.bin 由本仓库 overlay 的 base-files 提供，
+# 不要启用 kmod-mt7916-firmware（会与 base-files 文件冲突导致 apk 安装失败）。
+CONFIG_PACKAGE_kmod-mt7915e=y
+CONFIG_PACKAGE_wpad-openssl=y
+
+# --- IPTV ---
+CONFIG_PACKAGE_luci-app-zte-iptv=y
+CONFIG_PACKAGE_zte-iptv-omcproxy=y
+CONFIG_PACKAGE_zte-iptv-msd=y
+
+# --- NPU 智能 SQM (中文翻译内嵌于 luci-app-zte-sqm 的 po/zh_Hans，无需单独 i18n 包) ---
+CONFIG_PACKAGE_luci-app-zte-sqm=y
+
+# --- UPnP (nftables 变体，避开在线源 librt/libuuid 依赖断裂) ---
+CONFIG_PACKAGE_luci-app-upnp=y
+CONFIG_PACKAGE_luci-i18n-upnp-zh-cn=y
+CONFIG_PACKAGE_miniupnpd-nftables=y
+
+# --- Argon 主题 (coolsnowwolf/luci openwrt-25.12 themes/) ---
+CONFIG_PACKAGE_luci-theme-argon=y
