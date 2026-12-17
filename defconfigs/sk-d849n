@@ -13,6 +13,7 @@ CONFIG_TARGET_zte_zx279133_DEVICE_skyworth_sk-d849n=y
 # --- Version string ---
 # lede master embeds 24.10.5 by default; override to 25.12.x so LuCI shows
 # the same series as the kernel/luci feeds. Requires VERSIONOPT=y.
+CONFIG_IMAGEOPT=y
 CONFIG_VERSIONOPT=y
 CONFIG_VERSION_NUMBER="25.12.6"
 # Keep the release dist as OpenWrt (default). Set to "LEDE" if preferred:
