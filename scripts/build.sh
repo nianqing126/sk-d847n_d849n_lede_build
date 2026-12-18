@@ -31,8 +31,21 @@ mkdir -p "$(dirname "$WORK_DIR")" "$OUT_DIR"
 
 echo "==> Preparing lede source ($LEDE_REPO @ $LEDE_COMMIT) for $DEVICE ..."
 if [ ! -d "$WORK_DIR/.git" ]; then
+    DL_CACHE_SAVED=""
+    if [ -d "$WORK_DIR" ]; then
+        if [ -d "$WORK_DIR/dl" ]; then
+            DL_CACHE_SAVED="${WORK_DIR}.dlcache"
+            rm -rf "$DL_CACHE_SAVED"
+            mv "$WORK_DIR/dl" "$DL_CACHE_SAVED"
+        fi
+        rm -rf "$WORK_DIR"
+    fi
     git clone --depth 1 "$LEDE_REPO" "$WORK_DIR"
+    if [ -n "$DL_CACHE_SAVED" ] && [ -d "$DL_CACHE_SAVED" ]; then
+        mv "$DL_CACHE_SAVED" "$WORK_DIR/dl"
+    fi
 fi
+
 git -C "$WORK_DIR" fetch --depth 1 origin "$LEDE_COMMIT"
 git -C "$WORK_DIR" checkout -f "$LEDE_COMMIT"
 git -C "$WORK_DIR" clean -fd -e dl -e .ccache
